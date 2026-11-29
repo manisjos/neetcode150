@@ -8,6 +8,7 @@ public class NonRepChar {
         System.out.println(firstNonRepeating("swasti"));
         System.out.println(firstNonRepeating("ssaa"));
         System.out.println(conventionalWayOnePass("swasti"));
+        System.out.println("2nd Non Rep Char : "+fNRC("aabbcc"));
     }
 
     static Character conventionalWayOnePass(String s) {
@@ -30,6 +31,24 @@ public class NonRepChar {
         }
         return null;
     }
+
+    static Character fNRC(String s) {
+        return
+                s.chars()
+                        .mapToObj(x -> (char) x)
+                        .collect(Collectors.groupingBy(
+                                Function.identity(),
+                                LinkedHashMap::new,
+                                Collectors.counting()
+                        )).entrySet()
+                        .stream()
+                        .filter(x -> x.getValue() == 1)
+                        .map(Map.Entry::getKey)
+                        .skip(1)
+                        .findFirst()
+                        .orElse(null);
+    }
+
 
     public static Character firstNonRepeating(String s) {
         // Your implementation
