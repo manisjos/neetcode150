@@ -16,6 +16,8 @@ public class ProdArr {
 
         System.out.println("15 Nov 26: ");
         System.out.println(Arrays.toString(productOfArrayExceptSelf(new int[]{1, 2, 3, 4})));
+        System.out.println("6 Dec 26: ");
+        System.out.println(Arrays.toString(prodArrExcptSelf(new int[]{1, 2, 3, 4})));
     }
 
     static int[] prodArrBF(int arr[]) {
@@ -81,6 +83,28 @@ public class ProdArr {
         return ans;
     }
 
+    static int[] prodArrExcptSelf(int arr[]) {
+        int n = arr.length;
+        int[] res = new int[n];
+
+        // Step1: Calculate prefix products
+        // res[i] will contain the product of all elements to the left of i
+        res[0] = 1;
+        for (int i = 1; i < n; i++) {
+            res[i] = res[i - 1] * arr[i - 1];
+        }
+
+        // Step2: Calculate suffix products on the fly
+//            Multiply the prefix product by the prod of all elements to the right
+        int rightProd = 1;
+        for (int i = n - 1; i >= 0; i--) {
+            res[i] = res[i] * rightProd;
+            rightProd *= arr[i];
+        }
+
+        return res;
+    }
+
     static int[] prodExceptSelf(int nums[]) {
 
         int n = nums.length;
@@ -92,8 +116,6 @@ public class ProdArr {
         for (int i = 1; i < n; i++) {
             result[i] = result[i - 1] * nums[i - 1];
         }
-
-
         // Step 2: Calculate suffix products on the fly
         // Multiply the prefix product by the product of all elements to the right
         int rightProduct = 1;
