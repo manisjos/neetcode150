@@ -10,6 +10,7 @@ public class LongestSubString {
         System.out.println("Length of Longest Substring is " + lenOfLongest(s) + ".");
         System.out.println("HashMap way:");
         System.out.println("Length of Longest Substring is " + lenOfLongestHashMap(s) + ".");
+        System.out.println("Length of Longest Substring is " + LLS(s) + ".");
 
     }
 
@@ -41,6 +42,20 @@ public class LongestSubString {
                 left++;
             }
             set.add(s.charAt(right));
+            maxLen = Math.max(maxLen, right - left + 1);
+        }
+        return maxLen;
+    }
+
+    static int LLS(String s) {
+        Set<Character> setOfChars = new HashSet<>();
+        int left = 0, maxLen = 0;
+        for (int right = 0; right < s.length(); right++) {
+            while (setOfChars.contains(s.charAt(right))) {
+                setOfChars.remove(s.charAt(left));
+                left++;
+            }
+            setOfChars.add(s.charAt(right));
             maxLen = Math.max(maxLen, right - left + 1);
         }
         return maxLen;
