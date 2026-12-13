@@ -12,13 +12,6 @@ public class MaxOfAllSubArr {
 //        System.out.println("Max of all SubArray : " + maxOfAllSubArrDqOptimized(arr, k));
     }
 
-//    private static ArrayList<Integer> maxOfAllSubArrDqOptimized(int[] arr, int k) {
-//
-//        ArrayList<Integer> result = new ArrayList<>();
-//        Deque<Integer> dq = new ArrayDeque<>();
-//    }
-
-
     static ArrayList<Integer> maxOfAllSubArrNaive(int arr[], int k) {
         int n = arr.length;
         ArrayList<Integer> result = new ArrayList<>();

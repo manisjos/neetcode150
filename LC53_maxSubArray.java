@@ -5,7 +5,12 @@ public class LC53_maxSubArray {
         int arr[] = {1, 2, 3, 4, 5};
         printAllBrutForce(arr);
         brutForce(arr);
-        viaKadaneAlgo(arr);
+//        viaKadaneAlgo(arr);
+
+        int arr2[] = {-5, -2, -9};
+        viaKadaneAlgo(arr2);
+
+        System.out.println("Solving via Kadane's : "+MaxSubArrSumKadanes(arr2));
     }
 
     static void viaKadaneAlgo(int arr[]) {
@@ -21,6 +26,19 @@ public class LC53_maxSubArray {
         System.out.println("Maximum SubArr using kadane's Algo: " + maxSum);
     }
 
+    static int MaxSubArrSumKadanes(int arr[]) {
+        int n = arr.length, currSum = 0, maxSum = Integer.MIN_VALUE;
+
+        for (int i = 0; i < n; i++) {
+            currSum += arr[i];
+            maxSum = Math.max(maxSum, currSum);
+            if (currSum < 0) {
+                currSum = 0;
+            }
+        }
+        return maxSum;
+    }
+
     static void brutForce(int arr[]) {
         int n = arr.length;
         int max = Integer.MIN_VALUE;
@@ -32,7 +50,6 @@ public class LC53_maxSubArray {
                     max = currSum;
                 }
             }
-            System.out.println();
         }
         System.out.println("Maximum SubArr using bruteforce approach: " + max);
     }
